@@ -1,0 +1,86 @@
+# ==============================================================================
+# Career Connect - Root .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# A. Firebase credentials and security (NEVER commit private keys or secrets!)
+# ------------------------------------------------------------------------------
+serviceAccountKey.json
+**/serviceAccountKey.json
+*service-account*.json
+**/*service-account*.json
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Secret configuration files
+secrets/
+credentials/
+frontend/js/firebase-config.local.js
+
+# ------------------------------------------------------------------------------
+# B. Java and Maven
+# ------------------------------------------------------------------------------
+# Java compiled files
+*.class
+
+# Maven build output
+target/
+**/target/
+
+# Java packages
+*.jar
+*.war
+*.ear
+
+# Maven wrapper temporary files
+.mvn/wrapper/maven-wrapper.jar
+
+# ------------------------------------------------------------------------------
+# C. Frontend dependencies and generated files
+# ------------------------------------------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.parcel-cache/
+
+# ------------------------------------------------------------------------------
+# D. IDE files
+# ------------------------------------------------------------------------------
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ------------------------------------------------------------------------------
+# E. Operating system files
+# ------------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------------------------------------------
+# F. Logs and temporary files
+# ------------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
