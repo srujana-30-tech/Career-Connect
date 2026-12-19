@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Connect | Student Opportunity Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <img src="./assets/logo.svg" alt="Career Connect logo" class="brand-logo" />
+        <div>
+          <div class="brand-name">Career Connect</div>
+          <div class="brand-subtitle">Student Portal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="explore">
+          <i data-lucide="compass"></i>
+          <span>Explore Opportunities</span>
+        </button>
+        <button type="button" class="nav-item" data-view="applications">
+          <i data-lucide="file-check-2"></i>
+          <span>My Applications</span>
+        </button>
+        <button type="button" class="nav-item" data-view="about">
+          <i data-lucide="info"></i>
+          <span>About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="backendModePill" class="mode-pill">
+          <span class="mode-dot"></span>
+          <span id="backendModeLabel">Connecting...</span>
+        </div>
+        <div>Advanced Java FA2 Project</div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="btn-icon mobile-menu-btn" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <span class="topbar-title">Career Connect</span>
+          <form id="topbarSearchForm" class="topbar-search" role="search">
+            <i data-lucide="search"></i>
+            <input
+              type="search"
+              id="topbarSearchInput"
+              placeholder="Search jobs, companies, or skills..."
+              aria-label="Quick search opportunities"
+            />
+          </form>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-chip">
+            <div id="userAvatar" class="user-avatar" aria-hidden="true">S</div>
+            <div class="user-meta">
+              <span id="userName" class="user-name">Student</span>
+              <span id="userEmail" class="user-role">Loading...</span>
+            </div>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-outline">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Views -->
+      <main class="content">
+        <!-- VIEW 1: Dashboard -->
+        <section id="view-dashboard" class="page-view">
+          <div class="page-header">
+            <div>
+              <h1 id="dashboardGreeting">Welcome to Career Connect</h1>
+              <p>Track your applications and discover verified internships and full-time roles.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-navigate="explore">
+              <i data-lucide="search"></i>
+              <span>Browse All Opportunities</span>
+            </button>
+          </div>
+
+          <div id="statsGrid" class="stats-grid">
+            <div class="skeleton-card skeleton-stat"></div>
+            <div class="skeleton-card skeleton-stat"></div>
+            <div class="skeleton-card skeleton-stat"></div>
+          </div>
+
+          <div class="section-header">
+            <h2>Recently Added Opportunities</h2>
+            <button type="button" class="btn btn-secondary" data-navigate="explore">
+              View All
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+
+          <div id="recentJobsGrid" class="jobs-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Explore Opportunities -->
+        <section id="view-explore" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h1>Explore Opportunities</h1>
+              <p>Search by job title, company, or skill and filter by opportunity type.</p>
+            </div>
+          </div>
+
+          <div class="card filter-bar">
+            <div class="filter-search">
+              <i data-lucide="search"></i>
+              <input
+                type="search"
+                id="exploreSearchInput"
+                class="input-control"
+                placeholder="Search by title, company, location, or skill..."
+                aria-label="Search opportunities"
+              />
+            </div>
+
+            <select id="jobTypeFilter" class="select-control" aria-label="Filter by job type">
+              <option value="ALL">All Types</option>
+              <option value="INTERNSHIP">Internship</option>
+              <option value="FULL_TIME">Full Time</option>
+              <option value="PART_TIME">Part Time</option>
+              <option value="REMOTE">Remote</option>
+            </select>
+
+            <button type="button" id="searchBtn" class="btn btn-primary">
+              <i data-lucide="sliders-horizontal"></i>
+              <span>Apply Filter</span>
+            </button>
+
+            <button type="button" id="clearFilterBtn" class="btn btn-outline">
+              Clear
+            </button>
+          </div>
+
+          <div id="exploreResultsMeta" class="results-meta"></div>
+          <div id="exploreJobsGrid" class="jobs-grid"></div>
+        </section>
+
+        <!-- VIEW 3: My Applications -->
+        <section id="view-applications" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h1>My Applications</h1>
+              <p>Monitor the status of every role you have applied to.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" data-navigate="explore">
+              <i data-lucide="plus"></i>
+              <span>Apply to More Roles</span>
+            </button>
+          </div>
+
+          <div id="applicationsContainer"></div>
+        </section>
+
+        <!-- VIEW 4: About -->
+        <section id="view-about" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h1>About Career Connect</h1>
+              <p>A clean, student-friendly portal built to simplify campus career discovery.</p>
+            </div>
+          </div>
+
+          <div class="card about-hero">
+            <span class="about-badge">Developed as part of Advanced Java FA2</span>
+            <h2>Connecting Students with Real Opportunities</h2>
+            <p>
+              Career Connect helps engineering students browse curated jobs and internships,
+              filter roles by category and skills, apply with one click while automatically
+              updating remaining vacancies, and track their application status in real time.
+            </p>
+            <p>
+              The backend is powered by <strong>Java 17 &amp; Spring Boot</strong> with
+              <strong>Firebase Authentication</strong> (ID token verification) and
+              <strong>Cloud Firestore</strong> via the Firebase Admin SDK. The frontend uses
+              lightweight, responsive <strong>HTML5, CSS3, and vanilla ES6 JavaScript modules</strong>.
+            </p>
+          </div>
+
+          <div class="section-header">
+            <h2>Core Advanced Java Concepts Demonstrated</h2>
+          </div>
+
+          <div class="concepts-grid">
+            <div class="card concept-card">
+              <h3>1. Enum</h3>
+              <p><code>JobType</code> defines <code>INTERNSHIP</code>, <code>FULL_TIME</code>, <code>PART_TIME</code>, and <code>REMOTE</code> for type-safe models, validation, and API filtering.</p>
+              <span class="concept-file">model/JobType.java</span>
+            </div>
+
+            <div class="card concept-card">
+              <h3>2. Autoboxing &amp; Unboxing</h3>
+              <p>Uses <code>Integer vacancies</code> and <code>Integer applicationCount</code>, converting seamlessly between primitives and wrappers during checks and updates.</p>
+              <span class="concept-file">model/Job.java</span>
+            </div>
+
+            <div class="card concept-card">
+              <h3>3. String Handling</h3>
+              <p>Search and formatting use <code>trim()</code>, <code>toLowerCase()</code>, <code>toUpperCase()</code>, <code>equalsIgnoreCase()</code>, <code>contains()</code>, and <code>substring()</code>.</p>
+              <span class="concept-file">service/JobService.java</span>
+            </div>
+
+            <div class="card concept-card">
+              <h3>4. Collection Framework</h3>
+              <p><code>ArrayList&lt;Job&gt;</code> stores opportunities and <code>HashMap&lt;String, List&lt;Application&gt;&gt;</code> maps each student ID to their applications.</p>
+              <span class="concept-file">service/ApplicationService.java</span>
+            </div>
+
+            <div class="card concept-card">
+              <h3>5. Generics</h3>
+              <p>Reusable <code>DataManager&lt;T&gt;</code> class provides type-safe <code>add()</code>, <code>getAll()</code>, <code>findById()</code>, and <code>filter(Predicate&lt;T&gt;)</code> operations.</p>
+              <span class="concept-file">util/DataManager.java</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
